@@ -1,7 +1,7 @@
 services:
   - type: web
     runtime: static
-    name: nashvillerentalroom-site
+    name: nashvillerentalroom
     buildCommand: echo "public/ is prebuilt"
     staticPublishPath: ./public
     domains:
