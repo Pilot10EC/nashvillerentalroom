@@ -1,0 +1,13 @@
+services:
+  - type: web
+    runtime: static
+    name: nashvillerentalroom-site
+    buildCommand: echo "public/ is prebuilt"
+    staticPublishPath: ./public
+    domains:
+      - nashvillerentalroom.com
+      - www.nashvillerentalroom.com
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
