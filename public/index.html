@@ -72,6 +72,14 @@ h2{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,
 .panel p{margin:0;font-size:17px;line-height:1.55}
 .panel.dark{background:var(--navy);color:var(--cream)}.panel.dark p{color:#D6DAE4}
 .panel.light{background:#fff;border:1px solid var(--line)}.panel.light p{color:var(--muted)}
+.ep{display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-top:36px;background:var(--navy);color:var(--cream);border-radius:20px;padding:32px}
+.ep img{flex:0 0 180px;width:180px;height:180px;border-radius:14px;object-fit:cover}
+.ep-copy{flex:999 1 360px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ep-copy h3{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:28px;line-height:1.15}
+.ep-copy p{margin:0;color:#D6DAE4;font-size:17px;line-height:1.55}
+.ep-copy .meta{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ep audio{width:100%;margin-top:6px}
+.ep a.dl{color:var(--cream);font-size:14px}
 .sponsor{background:var(--gold)}
 .sponsor .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:40px}
 .sponsor p{margin:0}
@@ -88,6 +96,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <a class="link" href="#topics">Topics</a>
 <a class="link" href="#host">The host</a>
 <a class="link" href="#guest">Be a guest</a>
+<a class="link" href="#episodes">Episodes</a>
 <a class="btn btn-gold" href="#signup">Get notified</a>
 </nav>
 </div>
@@ -97,11 +106,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <section class="hero">
 <div class="wrap">
 <div class="hero-copy">
-<p class="eyebrow">A podcast from Nashville, TN · Coming soon</p>
+<p class="eyebrow">A podcast from Nashville, TN · Episode 1 out now</p>
 <h1>Real talk on owning, managing and maintaining rentals in Middle Tennessee.</h1>
 <p class="lede">War stories, repair breakdowns and straight answers for Nashville rental owners and property managers — with the local pros who keep rental houses running.</p>
 <form id="signup" class="signup" novalidate>
-<label for="email">Get an email when episode one drops</label>
+<label for="email">Get an email when new episodes drop</label>
 <div class="row">
 <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 <button class="btn btn-gold" type="submit">Notify me</button>
@@ -109,7 +118,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <p class="small" id="signup-msg" role="status">No spam. Just new episodes.</p>
 </form>
 <div class="chips">
-<span class="small">Soon on</span>
+<a class="chip" href="#episodes" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">▶ Listen to Episode 1</a>
+<span class="small">Also on</span>
 <a class="chip" href="https://www.youtube.com/@nashvillerentalroom">YouTube</a>
 <span class="chip">Spotify</span>
 <span class="chip">Apple Podcasts</span>
@@ -118,6 +128,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <div class="hero-logo">
 <img src="/assets/logo.jpg" width="1200" height="800" alt="Nashville Rental Room logo: the Nashville skyline inside gold headphones with a microphone">
 </div>
+</div>
+</section>
+
+<section id="episodes" class="block">
+<div class="wrap">
+<p class="eyebrow">Episodes</p>
+<h2>Now playing</h2>
+<article class="ep">
+<img src="/assets/logo.jpg" alt="Nashville Rental Room cover art" loading="lazy">
+<div class="ep-copy">
+<p class="meta">Episode 1 · December 2026 · 31 min</p>
+<h3>Ep. 1: Welcome to the Rental Room</h3>
+<p>Host Jacob Myatt of RentalFix kicks off Nashville Rental Room: what the show is, who it’s for, and why Nashville rental owners, landlords and property managers need straight talk on maintenance, make-readies and managing rentals in Middle Tennessee.</p>
+<audio controls preload="none" src="/episodes/nashville-rental-room-ep01.mp3">Your browser can’t play this audio. <a href="/episodes/nashville-rental-room-ep01.mp3">Download the MP3</a>.</audio>
+<a class="dl" href="/episodes/nashville-rental-room-ep01.mp3" download>Download MP3</a>
+</div>
+</article>
 </div>
 </section>
 
