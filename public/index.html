@@ -187,12 +187,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <div class="panel dark">
 <h2>Pull up a chair</h2>
 <p>Nashville property manager, investor, attorney, agent or contractor? We want you on the show.</p>
-<a class="btn btn-gold" href="mailto:info@rentalfix.com?subject=Guest%20on%20Nashville%20Rental%20Room">Pitch yourself as a guest</a>
+<a class="btn btn-gold" data-track="guest_pitch" href="mailto:info@rentalfix.com?subject=Guest%20on%20Nashville%20Rental%20Room">Pitch yourself as a guest</a>
 </div>
 <div class="panel light">
 <h2>Got a rental question?</h2>
 <p>Send it in. We answer listener questions on air — tenants, turnovers, repairs, HOAs, all of it.</p>
-<a class="btn btn-navy" href="mailto:info@rentalfix.com?subject=Question%20for%20Nashville%20Rental%20Room">Ask a question</a>
+<a class="btn btn-navy" data-track="listener_question" href="mailto:info@rentalfix.com?subject=Question%20for%20Nashville%20Rental%20Room">Ask a question</a>
 </div>
 </div>
 </section>
@@ -204,7 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <p class="h" style="font-weight:900;font-size:32px">RentalFix</p>
 <p>Rental repair and maintenance across Middle Tennessee. From trashout to clean.</p>
 </div>
-<a class="btn btn-navy" href="https://rentalfix.com/?utm_source=nashvillerentalroom&amp;utm_medium=referral">Visit rentalfix.com</a>
+<a class="btn btn-navy" data-track="rentalfix_click" href="https://rentalfix.com/?utm_source=nashvillerentalroom&amp;utm_medium=referral&amp;utm_campaign=podcast">Visit rentalfix.com</a>
 </div>
 </section>
 </main>
@@ -227,6 +227,7 @@ document.getElementById('signup').addEventListener('submit', function (e) {
   var msg = document.getElementById('signup-msg');
   var email = input.value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+  if (window.gtag) gtag('event', 'newsletter_signup');
   if (SIGNUP_ENDPOINT) {
     fetch(SIGNUP_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: email, source: 'nashvillerentalroom.com'})})
       .then(function (r) { if (!r.ok) throw 0; msg.textContent = "You're on the list. See you in the room."; input.value = ''; })
@@ -235,6 +236,20 @@ document.getElementById('signup').addEventListener('submit', function (e) {
     window.location.href = 'mailto:' + LIST_EMAIL + '?subject=' + encodeURIComponent('Add me to the Nashville Rental Room list') + '&body=' + encodeURIComponent('Please email me at ' + email + ' when new episodes come out.');
     msg.textContent = "Thanks! Your email app should open. Just hit send and you're on the list.";
   }
+});
+</script>
+<script>
+// Lead tracking: any link with data-track="event_name" sends that event to Google Analytics.
+// Any link to rentalfix.com or peakpropertytn.com without data-track is sent as rentalfix_click / peak_click.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || !window.gtag) return;
+  var name = a.getAttribute('data-track');
+  if (!name) {
+    if (/rentalfix\.com/.test(a.hostname)) name = 'rentalfix_click';
+    else if (/peakpropertytn\.com/.test(a.hostname)) name = 'peak_click';
+  }
+  if (name) gtag('event', name, { link_url: a.href, link_text: (a.textContent || '').trim().slice(0, 100) });
 });
 </script>
 </body>
