@@ -88,6 +88,11 @@ h2{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,
 .ep-copy .meta{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .ep audio{width:100%;margin-top:6px}
 .ep a.dl{color:var(--cream);font-size:14px}
+.ep + .ep{margin-top:24px}
+.chapters{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:#D6DAE4}
+.chapters button{all:unset;cursor:pointer;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;display:inline-block}
+.chapters button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.prev-label{margin:56px 0 0}
 .ep-watch{max-width:860px;margin:56px auto 0}
 .ep-watch-label{margin:0 0 14px;color:var(--navy);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center}
 .ep-video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(1,13,29,.18)}
@@ -118,7 +123,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <section class="hero">
 <div class="wrap">
 <div class="hero-copy">
-<p class="eyebrow">A podcast from Nashville, TN · Episode 1 out now</p>
+<p class="eyebrow">A podcast from Nashville, TN · Episode 2 out now</p>
 <h1>Real talk on owning, managing and maintaining rentals in Middle Tennessee.</h1>
 <p class="lede">War stories, repair breakdowns and straight answers for Nashville rental owners and property managers — with the local pros who keep rental houses running.</p>
 <form id="signup" class="signup" novalidate>
@@ -130,7 +135,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <p class="small" id="signup-msg" role="status">No spam. Just new episodes.</p>
 </form>
 <div class="chips">
-<a class="chip" href="#episodes" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">▶ Listen to Episode 1</a>
+<a class="chip" href="#episodes" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">▶ Listen to Episode 2</a>
 <span class="small">Also on</span>
 <a class="chip" href="https://www.youtube.com/@nashvillerentalroom">YouTube</a>
 <span class="chip">Spotify</span>
@@ -147,7 +152,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <div class="wrap">
 <p class="eyebrow">Episodes</p>
 <h2>Now playing</h2>
-<article class="ep">
+<article class="ep" id="ep2">
+<img src="/assets/logo.jpg" alt="Nashville Rental Room cover art" loading="lazy">
+<div class="ep-copy">
+<p class="meta">Episode 2 · December 2026 · 25 min</p>
+<h3>Ep. 2: The True Cost of Owning a Rental Property</h3>
+<p>What does it really cost to own a rental in Nashville? Jacob Myatt of RentalFix runs through this month’s Nashville rental market report, breaks down the true cost of rental ownership, shares a Murfreesboro “house of horrors” story you can’t make up, and talks about the accidental landlord.</p>
+<audio id="ep2-audio" controls preload="none" src="/episodes/nashville-rental-room-ep02.mp3">Your browser can’t play this audio. <a href="/episodes/nashville-rental-room-ep02.mp3">Download the MP3</a>.</audio>
+<ol class="chapters" aria-label="Episode 2 chapters">
+<li><button type="button" data-t="0">0:00</button> The Cold Open</li>
+<li><button type="button" data-t="105">1:45</button> Welcome Back</li>
+<li><button type="button" data-t="220">3:40</button> Nashville Rental Market Report</li>
+<li><button type="button" data-t="357">5:57</button> The True Cost of Rental Ownership</li>
+<li><button type="button" data-t="722">12:02</button> The RentalFix Minute</li>
+<li><button type="button" data-t="789">13:09</button> You Can’t Make This Stuff Up — The Murfreesboro House of Horrors</li>
+<li><button type="button" data-t="1143">19:03</button> The Accidental Landlord</li>
+<li><button type="button" data-t="1385">23:05</button> Closing Dialogue</li>
+</ol>
+<a class="dl" href="/episodes/nashville-rental-room-ep02.mp3" download>Download MP3</a>
+</div>
+</article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastEpisode","name":"Ep. 2: The True Cost of Owning a Rental Property","episodeNumber":2,"datePublished":"2026-12-03","timeRequired":"PT25M29S","description":"Jacob Myatt of RentalFix on the Nashville rental market, the true cost of owning a rental property, a Murfreesboro house of horrors and the accidental landlord.","url":"https://nashvillerentalroom.com/#ep2","associatedMedia":{"@type":"MediaObject","contentUrl":"https://nashvillerentalroom.com/episodes/nashville-rental-room-ep02.mp3"},"partOfSeries":{"@type":"PodcastSeries","name":"Nashville Rental Room","url":"https://nashvillerentalroom.com/"}}</script>
+<p class="eyebrow prev-label">Earlier episodes</p>
+<article class="ep" id="ep1">
 <img src="/assets/logo.jpg" alt="Nashville Rental Room cover art" loading="lazy">
 <div class="ep-copy">
 <p class="meta">Episode 1 · December 2026 · 31 min</p>
@@ -263,6 +290,9 @@ document.addEventListener('click', function (e) {
   }
   if (name) gtag('event', name, { link_url: a.href, link_text: (a.textContent || '').trim().slice(0, 100) });
 });
+</script>
+<script>
+document.querySelectorAll('#ep2 .chapters button').forEach(function(b){b.addEventListener('click',function(){var a=document.getElementById('ep2-audio');a.preload='auto';a.currentTime=+b.dataset.t;a.play();});});
 </script>
 </body>
 </html>
