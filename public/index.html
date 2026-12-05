@@ -88,6 +88,7 @@ h2{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,
 .ep-copy .meta{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .ep audio{width:100%;margin-top:6px}
 .ep a.dl{color:var(--cream);font-size:14px}
+.ep .plays{font-size:14px;opacity:.85;margin:6px 0 0}.ep .plays:empty{display:none}
 .ep + .ep{margin-top:24px}
 .chapters{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:#D6DAE4}
 .chapters button{all:unset;cursor:pointer;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;display:inline-block}
@@ -159,6 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <h3>Ep. 2: The True Cost of Owning a Rental Property</h3>
 <p>What does it really cost to own a rental in Nashville? Jacob Myatt of RentalFix runs through this month’s Nashville rental market report, breaks down the true cost of rental ownership, shares a Murfreesboro “house of horrors” story you can’t make up, and talks about the accidental landlord.</p>
 <audio id="ep2-audio" controls preload="none" src="/episodes/nashville-rental-room-ep02.mp3">Your browser can’t play this audio. <a href="/episodes/nashville-rental-room-ep02.mp3">Download the MP3</a>.</audio>
+<p class="plays" data-plays="ep02" aria-live="polite"></p>
 <ol class="chapters" aria-label="Episode 2 chapters">
 <li><button type="button" data-t="0">0:00</button> The Cold Open</li>
 <li><button type="button" data-t="105">1:45</button> Welcome Back</li>
@@ -181,6 +183,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <h3>Ep. 1: Welcome to the Rental Room</h3>
 <p>Host Jacob Myatt of RentalFix kicks off Nashville Rental Room: what the show is, who it’s for, and why Nashville rental owners, landlords and property managers need straight talk on maintenance, make-readies and managing rentals in Middle Tennessee.</p>
 <audio controls preload="none" src="/episodes/nashville-rental-room-ep01.mp3">Your browser can’t play this audio. <a href="/episodes/nashville-rental-room-ep01.mp3">Download the MP3</a>.</audio>
+<p class="plays" data-plays="ep01" aria-live="polite"></p>
 <a class="dl" href="/episodes/nashville-rental-room-ep01.mp3" download>Download MP3</a>
 </div>
 </article>
@@ -293,6 +296,33 @@ document.addEventListener('click', function (e) {
 </script>
 <script>
 document.querySelectorAll('#ep2 .chapters button').forEach(function(b){b.addEventListener('click',function(){var a=document.getElementById('ep2-audio');a.preload='auto';a.currentTime=+b.dataset.t;a.play();});});
+</script>
+<script>
+// Play counter: the first time an episode starts in a visit, SISI counts it (one per listener per episode per day).
+// The totals show under each player. Counts live in SISI (Website tab).
+(function () {
+  var API = 'https://track.rentalfix.com/podcast';
+  function epOf(audio) { var m = /ep(\d+)\.mp3/.exec(audio.currentSrc || audio.src || ''); return m ? 'ep' + m[1] : null; }
+  function show(plays) {
+    document.querySelectorAll('[data-plays]').forEach(function (el) {
+      var n = plays[el.getAttribute('data-plays')] || 0;
+      el.textContent = n ? '\u25B6 ' + n.toLocaleString('en-US') + (n === 1 ? ' play' : ' plays') : '';
+    });
+  }
+  function refresh() { fetch(API + '/plays').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.plays) show(d.plays); }).catch(function () {}); }
+  var sent = {};
+  document.querySelectorAll('.ep audio').forEach(function (audio) {
+    audio.addEventListener('play', function () {
+      var ep = epOf(audio);
+      if (!ep || sent[ep]) return;
+      sent[ep] = true;
+      if (window.gtag) gtag('event', 'podcast_play', { episode: ep });
+      fetch(API + '/play', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ episode: ep }), keepalive: true })
+        .then(function () { setTimeout(refresh, 1500); }).catch(function () {});
+    });
+  });
+  refresh();
+})();
 </script>
 </body>
 </html>
